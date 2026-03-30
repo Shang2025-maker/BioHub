@@ -3,6 +3,7 @@ import { store } from './store.js';
 import { renderSidebar } from './components/sidebar.js';
 import { renderHeader } from './components/header.js';
 import { renderLogin, hideLogin } from './pages/login.js';
+import { initTheme } from './components/theme.js';
 import { renderDashboard } from './pages/dashboard.js';
 import { renderMarketplace } from './pages/marketplace.js';
 import { renderOrders } from './pages/orders.js';
@@ -65,6 +66,9 @@ document.getElementById('sidebar-overlay')?.addEventListener('click', () => {
     document.getElementById('sidebar')?.classList.remove('open');
     document.getElementById('sidebar-overlay')?.classList.remove('visible');
 });
+
+// Initialize theme before anything renders
+initTheme();
 
 // Start
 router.start();

@@ -7,6 +7,7 @@ class Store {
             currentUser: null,
             notifications: 3,
             unreadMessages: 5,
+            theme: 'dark', // 'dark' | 'light'
             subscription: 'free', // 'free' | 'pro' | 'enterprise'
             aiConfig: {
                 model: 'gpt-4o',

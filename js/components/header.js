@@ -1,4 +1,5 @@
 import { store } from '../store.js';
+import { toggleTheme, getTheme } from './theme.js';
 
 const pageNames = {
   '/': '仪表盘',
@@ -20,6 +21,10 @@ const pageNames = {
   '/admin/settings': '系统设置',
 };
 
+/* SVG icons */
+const sunIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+const moonIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
 export function renderHeader() {
   const el = document.getElementById('header');
   const hash = window.location.hash.slice(1) || '/';
@@ -30,6 +35,8 @@ export function renderHeader() {
     : role === 'admin'
       ? { name: '管理员', initials: '管' }
       : { name: '张教授', initials: '张' };
+
+  const isDark = getTheme() === 'dark';
 
   el.innerHTML = `
     <div class="header-left">
@@ -52,6 +59,9 @@ export function renderHeader() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input type="text" placeholder="搜索实验室、订单、试剂..." id="global-search">
       </div>
+      <button class="theme-toggle-btn" id="theme-toggle" title="${isDark ? '切换亮色模式' : '切换暗色模式'}">
+        ${isDark ? sunIcon : moonIcon}
+      </button>
       <button class="header-icon-btn" title="通知">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
         ${store.get('notifications') > 0 ? '<span class="notification-dot"></span>' : ''}
@@ -67,5 +77,15 @@ export function renderHeader() {
   el.querySelector('#sidebar-toggle')?.addEventListener('click', () => {
     document.getElementById('sidebar')?.classList.toggle('open');
     document.getElementById('sidebar-overlay')?.classList.toggle('visible');
+  });
+
+  // Theme toggle
+  el.querySelector('#theme-toggle')?.addEventListener('click', () => {
+    const newTheme = toggleTheme();
+    const btn = el.querySelector('#theme-toggle');
+    btn.innerHTML = newTheme === 'dark' ? sunIcon : moonIcon;
+    btn.title = newTheme === 'dark' ? '切换亮色模式' : '切换暗色模式';
+    // Update store
+    store.set('theme', newTheme);
   });
 }

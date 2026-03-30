@@ -26,7 +26,7 @@
 }
 
 .ai-badge {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: var(--primary);
     color: white;
     font-size: 11px;
     font-weight: 700;
@@ -419,7 +419,6 @@
 
 .milestone-dot.active {
     background: var(--accent);
-    animation: glowPulse 2s infinite;
 }
 
 .milestone-dot.pending {
@@ -730,7 +729,7 @@
 }
 
 .chat-msg.sent .chat-msg-bubble {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     color: white;
     border-bottom-right-radius: 4px;
 }
@@ -1020,7 +1019,7 @@
 
 .chart-bar {
     width: 40px;
-    background: linear-gradient(180deg, var(--primary), var(--accent));
+    background: var(--primary);
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     transition: height 0.6s ease;
     position: relative;
@@ -1080,17 +1079,17 @@
 }
 
 .rank-1 {
-    background: linear-gradient(135deg, #FFD700, #FFA500);
+    background: #FFD700;
     color: #333;
 }
 
 .rank-2 {
-    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    background: #C0C0C0;
     color: #333;
 }
 
 .rank-3 {
-    background: linear-gradient(135deg, #CD7F32, #A0522D);
+    background: #CD7F32;
     color: white;
 }
 
@@ -1399,11 +1398,10 @@
 
 .sub-plan-card.current {
     border-color: var(--primary);
-    box-shadow: 0 0 20px var(--primary-glow);
 }
 
 .sub-plan-card:hover {
-    transform: translateY(-4px);
+    border-color: var(--border-hover);
 }
 
 .sub-plan-badge {
@@ -1411,7 +1409,7 @@
     top: -8px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: var(--primary);
     color: white;
     font-size: 11px;
     font-weight: 700;
@@ -1981,7 +1979,7 @@
 .adm-bar {
     width: 100%;
     max-width: 40px;
-    background: linear-gradient(180deg, var(--primary), var(--accent));
+    background: var(--primary);
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     transition: height 0.6s ease;
 }
